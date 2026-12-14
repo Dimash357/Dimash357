@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="./assets/hacker-room.gif" width="57%" alt="Midnight in New York"/>
+<img src="./assets/hacker-room.png" width="57%" alt="Midnight in New York"/>
 
 # D I M A S H &nbsp; S A R S E N
 
