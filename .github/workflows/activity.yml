@@ -2,11 +2,7 @@ name: Refresh activity ridgeline
 
 on:
   schedule:
-<<<<<<< HEAD
-    - cron: "43 20 * * *"
-=======
     - cron: "43 20 * * *" # 01:43 in Almaty
->>>>>>> 38ced70 (Updated README.md)
   workflow_dispatch:
   push:
     paths:
@@ -25,29 +21,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-<<<<<<< HEAD
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Render ridgeline
-=======
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Render ridgeline from the contribution calendar
->>>>>>> 38ced70 (Updated README.md)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_LOGIN: ${{ github.repository_owner }}
         run: python scripts/build_profile.py activity
-<<<<<<< HEAD
-      - name: Commit if changed
-        run: |
-          git add assets/activity.svg
-          if git diff --cached --quiet; then exit 0; fi
-=======
 
       - name: Commit if the picture changed
         run: |
@@ -56,7 +39,6 @@ jobs:
             echo "No change"
             exit 0
           fi
->>>>>>> 38ced70 (Updated README.md)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh activity ridgeline"

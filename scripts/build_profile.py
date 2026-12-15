@@ -99,6 +99,47 @@ def write(name, svg):
     (ASSETS / name).write_text(svg, encoding="utf-8")
     print("wrote", name)
 
+# ------------------------------------------------------------------ typing
+
+ROLE = "BACKEND DEVELOPER \u00b7 CYBERSECURITY ENTHUSIAST \u00b7 CTF PLAYER"
+
+
+def typing(color):
+    """The role line typed out, held, erased, on a loop. Transparent background."""
+    fs, cw = 18, 18 * 0.6
+    n = len(ROLE)
+    W, H = int(n * cw + 40), 40
+    x0 = (W - n * cw) / 2
+    T = 11.0
+    t_type, t_hold, t_erase = 3.6, 7.6, 8.8      # seconds
+    pc = lambda t: t / T * 100
+    rules, spans = [], []
+    for i, ch in enumerate(ROLE):
+        on = pc(t_type * (i + 1) / n)
+        off = pc(t_hold + (t_erase - t_hold) * (n - i) / n)
+        rules.append(f".c{i}{{animation:c{i} {T}s linear infinite}}"
+                     f"@keyframes c{i}{{0%,{on:.2f}%{{fill-opacity:0}}{on + .01:.2f}%,{off:.2f}%{{fill-opacity:1}}"
+                     f"{off + .01:.2f}%,100%{{fill-opacity:0}}}}")
+        spans.append(f'<tspan class="c{i}">{esc(ch)}</tspan>')
+    end = n * cw
+    css = font_css("mono") + "".join(rules) + f"""
+text tspan{{fill-opacity:0}}
+.cur{{animation:move {T}s infinite,blink 1s steps(1) infinite}}
+@keyframes move{{0%{{transform:translateX(0);animation-timing-function:steps({n})}}
+{pc(t_type):.2f}%{{transform:translateX({end:.1f}px)}}
+{pc(t_hold):.2f}%{{transform:translateX({end:.1f}px);animation-timing-function:steps({n})}}
+{pc(t_erase):.2f}%,100%{{transform:translateX(0)}}}}
+@keyframes blink{{50%{{opacity:0}}}}
+@media (prefers-reduced-motion: reduce){{*{{animation:none!important}}text tspan{{fill-opacity:1}}.cur{{transform:translateX({end:.1f}px)}}}}"""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">
+<title id="t">{esc(ROLE)}</title>
+<style>{css}</style>
+<text x="{x0:.1f}" y="26" fill="{color}" style="{MONO};font-size:{fs}px;white-space:pre" xml:space="preserve">{''.join(spans)}</text>
+<rect class="cur" x="{x0 + 1:.1f}" y="10" width="2.5" height="21" fill="{color}"/>
+</svg>
+"""
+
+
 # --------------------------------------------------------------- projects
 
 PROJECTS = [
@@ -397,6 +438,8 @@ def main():
     (ASSETS / "projects").mkdir(parents=True, exist_ok=True)
     if mode == "static":
         write("events.svg", events())
+        write("typing-dark.svg", typing(C["jade"]))
+        write("typing-light.svg", typing("#2B5C44"))
         for p in PROJECTS:
             write(f"projects/{p['slug']}.svg", card(p))
     elif mode == "activity":

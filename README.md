@@ -2,11 +2,14 @@
 
 <div align="center">
 
-<img src="./assets/hacker-room.png" width="57%" alt="Midnight in New York"/>
+<img src="./assets/hacker-room-green.png" width="57%" alt="Midnight in New York"/>
 
 # D I M A S H &nbsp; S A R S E N
 
-`BACKEND DEVELOPER` · `CYBERSECURITY ENTHUSIAST` · `CTF PLAYER`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/typing-dark.svg">
+  <img src="./assets/typing-light.svg" alt="BACKEND DEVELOPER · CYBERSECURITY ENTHUSIAST · CTF PLAYER"/>
+</picture>
 
 </div>
 
