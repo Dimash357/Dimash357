@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the SVG artwork for the Dimash357 profile README.
 
-    python scripts/build_profile.py static     # project cards and event timeline
+    python scripts/build_profile.py static     # event timeline and typing line
     python scripts/build_profile.py activity   # metrics + contribution ridgeline (needs GITHUB_TOKEN)
 
 Standard library only, so the workflow needs no installs.
@@ -105,7 +105,8 @@ ROLE = "BACKEND DEVELOPER \u00b7 CYBERSECURITY ENTHUSIAST \u00b7 CTF PLAYER"
 
 
 def typing(color):
-    """The role line typed out, held, erased, on a loop. Transparent background."""
+    """The role line typed out, held, erased, on a loop. Transparent background.
+    Runs even with reduced motion turned on, at the owner's request."""
     fs, cw = 18, 18 * 0.6
     n = len(ROLE)
     W, H = int(n * cw + 40), 40
@@ -129,8 +130,7 @@ text tspan{{fill-opacity:0}}
 {pc(t_type):.2f}%{{transform:translateX({end:.1f}px)}}
 {pc(t_hold):.2f}%{{transform:translateX({end:.1f}px);animation-timing-function:steps({n})}}
 {pc(t_erase):.2f}%,100%{{transform:translateX(0)}}}}
-@keyframes blink{{50%{{opacity:0}}}}
-@media (prefers-reduced-motion: reduce){{*{{animation:none!important}}text tspan{{fill-opacity:1}}.cur{{transform:translateX({end:.1f}px)}}}}"""
+@keyframes blink{{50%{{opacity:0}}}}"""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">
 <title id="t">{esc(ROLE)}</title>
 <style>{css}</style>
@@ -139,92 +139,6 @@ text tspan{{fill-opacity:0}}
 </svg>
 """
 
-
-# --------------------------------------------------------------- projects
-
-PROJECTS = [
-    dict(slug="qorgau-360", title="QORGAU 360",
-         line="Campus safety platform with QR-based incident reporting, interactive maps and emergency management.",
-         tags=["Django", "HTMX", "PostgreSQL", "Docker", "Ollama"],
-         note="Top 5 at ORTAQ 2026", glyph="shield"),
-    dict(slug="flaghunter", title="FlagHunter",
-         line="Educational cybersecurity platform for practicing web vulnerabilities in a controlled environment.",
-         tags=["Python", "FastAPI"], note=None, glyph="flag"),
-    dict(slug="visions-production", title="Visions Production",
-         line="Educational management platform with task tracking, rewards, analytics and notifications.",
-         tags=["Django", "PostgreSQL", "Docker"], note=None, glyph="grid"),
-    dict(slug="clipforge-local", title="ClipForge Local",
-         line="AI-powered local video processing and automatic short-form content generation.",
-         tags=["Python", "Django", "FFmpeg", "Whisper"], note=None, glyph="film"),
-    dict(slug="patternsense", title="PatternSense",
-         line="Interactive platform for learning software design patterns through practical examples and quizzes.",
-         tags=["FastAPI", "SQLite"], note=None, glyph="nodes"),
-    dict(slug="localization-qa", title="Localization QA",
-         line="Automated quality assurance system for multilingual application localization.",
-         tags=["Python", "Gemini API"], note=None, glyph="globe"),
-]
-
-GLYPHS = {
-    "shield": "M0 -26 L22 -18 L22 2 C22 16 11 24 0 28 C-11 24 -22 16 -22 2 L-22 -18 Z M0 -8 L0 6 M0 13 L0 14",
-    "flag": "M-16 28 L-16 -26 M-16 -24 L18 -24 L10 -12 L18 0 L-16 0",
-    "grid": "M-22 -22 H-4 V-4 H-22 Z M4 -22 H22 V-4 H4 Z M-22 4 H-4 V22 H-22 Z M4 4 H22 V22 H4 Z",
-    "film": "M-24 -18 H24 V18 H-24 Z M-24 -8 H24 M-24 8 H24 M-14 -18 V-8 M0 -18 V-8 M14 -18 V-8 M-14 8 V18 M0 8 V18 M14 8 V18",
-    "nodes": "M-18 -18 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M18 -18 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M0 20 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M-12 -18 H12 M-15 -13 L-3 15 M15 -13 L3 15",
-    "globe": "M0 -24 A24 24 0 1 1 0 24 A24 24 0 1 1 0 -24 M-24 0 H24 M0 -24 C-12 -12 -12 12 0 24 M0 -24 C12 -12 12 12 0 24",
-}
-
-
-def contours(cx, cy, n, color):
-    out = []
-    for i in range(n):
-        rx, ry = 40 + i * 34, 26 + i * 22
-        pts = []
-        for k in range(0, 361, 12):
-            a = math.radians(k)
-            wob = 1 + 0.08 * math.sin(3 * a + i) + 0.05 * math.sin(5 * a + i * 2)
-            pts.append((cx + rx * wob * math.cos(a), cy + ry * wob * math.sin(a)))
-        out.append(f'<path d="M{pts[0][0]:.1f} {pts[0][1]:.1f} {smooth(pts)}" fill="none" stroke="{color}" '
-                   f'stroke-opacity="{0.55 - i * 0.06:.2f}" stroke-width="1.2"/>')
-    return "".join(out)
-
-
-CARD_LINES = 3
-
-
-def card(p):
-    W = 600
-    desc = wrap(p["line"], 44)
-    H = 166 + 30 * CARD_LINES
-    tags, x = "", 28
-    for tag in p["tags"]:
-        w = 16 + len(tag) * 10.2
-        tags += (f'<rect x="{x}" y="{H - 52}" width="{w:.0f}" height="28" rx="14" fill="{C["panel"]}" stroke="{C["line"]}" stroke-width="1.2"/>'
-                 f'<text x="{x + w / 2:.0f}" y="{H - 33}" text-anchor="middle" fill="{C["jade"]}" style="{MONO};font-size:15px">{esc(tag)}</text>')
-        x += w + 8
-    note = ""
-    if p["note"]:
-        nw = len(p["note"]) * 9 + 24
-        note = (f'<rect x="{W - 24 - nw:.0f}" y="30" width="{nw:.0f}" height="30" rx="15" fill="{C["jade"]}" fill-opacity=".14" stroke="{C["jade"]}" stroke-opacity=".5"/>'
-                f'<text x="{W - 24 - nw / 2:.0f}" y="50" text-anchor="middle" fill="{C["jade"]}" style="{BODY};font-weight:600;font-size:15px">{esc(p["note"])}</text>')
-    desc_svg = "".join(f'<text x="28" y="{118 + 30 * i}" fill="{C["muted"]}" style="{BODY};font-size:20px">{esc(l)}</text>'
-                       for i, l in enumerate(desc))
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">
-<title id="t">{esc(p['title'])}: {esc(p['line'])}</title>
-<style>{font_css('display4', 'body', 'body6', 'mono')}</style>
-<defs><clipPath id="cc"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18"/></clipPath>
-<linearGradient id="sheen" x1="0" x2="1"><stop offset=".4" stop-color="{C['bg']}" stop-opacity="0"/><stop offset="1" stop-color="{C['panel']}"/></linearGradient></defs>
-<g clip-path="url(#cc)">
-<rect width="{W}" height="{H}" fill="{C['bg']}"/>
-<rect width="{W}" height="{H}" fill="url(#sheen)"/>
-{contours(W - 40, H + 20, 6, C['line'])}
-</g>
-<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="none" stroke="{C['line']}" stroke-width="1.5"/>
-<rect x="28" y="24" width="44" height="44" rx="12" fill="{C['panel']}" stroke="{C['line']}" stroke-width="1.2"/>
-<path d="{GLYPHS[p['glyph']]}" transform="translate(50 46) scale(.55)" fill="none" stroke="{C['jade']}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="86" y="56" fill="{C['ink']}" style="{DISPLAY};font-weight:400;font-size:24px">{esc(p['title'])}</text>
-{desc_svg}{tags}{note}
-</svg>
-"""
 
 # --------------------------------------------------------------- events
 
@@ -435,13 +349,10 @@ def sample_user():
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "static"
-    (ASSETS / "projects").mkdir(parents=True, exist_ok=True)
     if mode == "static":
         write("events.svg", events())
         write("typing-dark.svg", typing(C["jade"]))
         write("typing-light.svg", typing("#2B5C44"))
-        for p in PROJECTS:
-            write(f"projects/{p['slug']}.svg", card(p))
     elif mode == "activity":
         write("activity.svg", activity(summarize(fetch())))
     elif mode == "placeholder":
