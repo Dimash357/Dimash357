@@ -7,8 +7,8 @@
 # D I M A S H &nbsp; S A R S E N
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/typing-dark.svg">
-  <img src="./assets/typing-light.svg" alt="BACKEND DEVELOPER · CYBERSECURITY ENTHUSIAST · CTF PLAYER"/>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/typing2-dark.svg">
+  <img src="./assets/typing2-light.svg" alt="BACKEND DEVELOPER · CYBERSECURITY ENTHUSIAST · CTF PLAYER"/>
 </picture>
 
 </div>
@@ -18,6 +18,12 @@
 <!-- ==================== ABOUT ==================== -->
 
 ### 01 / WHOAMI
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**WHOAMI**
 
 ```bash
 dimash@localhost:~$ whoami
@@ -32,13 +38,27 @@ dimash@localhost:~$ whoami
 > Status     : Building & Learning
 ```
 
-I'm a backend developer with a strong interest in cybersecurity, software architecture, and building practical solutions. I enjoy understanding how systems work, finding their weaknesses, and making them more reliable and secure.
+</td>
+<td width="50%" valign="top">
 
-![Languages](https://img.shields.io/badge/Languages-3E7A5C?style=flat-square) &nbsp; ![Python](https://img.shields.io/badge/Python-10281E?style=flat-square&logo=python&logoColor=8FD4A8) ![SQL](https://img.shields.io/badge/SQL-10281E?style=flat-square&logo=postgresql&logoColor=8FD4A8) ![JavaScript](https://img.shields.io/badge/JavaScript-10281E?style=flat-square&logo=javascript&logoColor=8FD4A8) ![HTML](https://img.shields.io/badge/HTML-10281E?style=flat-square&logo=html5&logoColor=8FD4A8) ![CSS](https://img.shields.io/badge/CSS-10281E?style=flat-square&logo=css&logoColor=8FD4A8)<br>
-![Backend & Databases](https://img.shields.io/badge/Backend_%26_Databases-3E7A5C?style=flat-square) &nbsp; ![Django](https://img.shields.io/badge/Django-10281E?style=flat-square&logo=django&logoColor=8FD4A8) ![FastAPI](https://img.shields.io/badge/FastAPI-10281E?style=flat-square&logo=fastapi&logoColor=8FD4A8) ![REST API](https://img.shields.io/badge/REST_API-10281E?style=flat-square) ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-10281E?style=flat-square&logo=sqlalchemy&logoColor=8FD4A8) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-10281E?style=flat-square&logo=postgresql&logoColor=8FD4A8) ![SQLite](https://img.shields.io/badge/SQLite-10281E?style=flat-square&logo=sqlite&logoColor=8FD4A8)<br>
-![Infrastructure & Development](https://img.shields.io/badge/Infrastructure_%26_Development-3E7A5C?style=flat-square) &nbsp; ![Linux](https://img.shields.io/badge/Linux-10281E?style=flat-square&logo=linux&logoColor=8FD4A8) ![Docker](https://img.shields.io/badge/Docker-10281E?style=flat-square&logo=docker&logoColor=8FD4A8) ![Git](https://img.shields.io/badge/Git-10281E?style=flat-square&logo=git&logoColor=8FD4A8) ![GitHub](https://img.shields.io/badge/GitHub-10281E?style=flat-square&logo=github&logoColor=8FD4A8) ![Pytest](https://img.shields.io/badge/Pytest-10281E?style=flat-square&logo=pytest&logoColor=8FD4A8) ![Postman](https://img.shields.io/badge/Postman-10281E?style=flat-square&logo=postman&logoColor=8FD4A8)<br>
-![Cybersecurity](https://img.shields.io/badge/Cybersecurity-3E7A5C?style=flat-square) &nbsp; ![Burp Suite](https://img.shields.io/badge/Burp_Suite-10281E?style=flat-square&logo=burpsuite&logoColor=8FD4A8) ![Wireshark](https://img.shields.io/badge/Wireshark-10281E?style=flat-square&logo=wireshark&logoColor=8FD4A8) ![OWASP Top 10](https://img.shields.io/badge/OWASP_Top_10-10281E?style=flat-square&logo=owasp&logoColor=8FD4A8) ![Cisco Packet Tracer](https://img.shields.io/badge/Cisco_Packet_Tracer-10281E?style=flat-square&logo=cisco&logoColor=8FD4A8) ![Hack The Box](https://img.shields.io/badge/Hack_The_Box-10281E?style=flat-square&logo=hackthebox&logoColor=8FD4A8)<br>
-![AI & Automation](https://img.shields.io/badge/AI_%26_Automation-3E7A5C?style=flat-square) &nbsp; ![LLM API](https://img.shields.io/badge/LLM_API_Integration-10281E?style=flat-square) ![Whisper](https://img.shields.io/badge/Whisper-10281E?style=flat-square) ![FFmpeg](https://img.shields.io/badge/FFmpeg-10281E?style=flat-square&logo=ffmpeg&logoColor=8FD4A8)<br>
+**TECH_STACK**
+
+![Languages](https://img.shields.io/badge/Languages-3E7A5C?style=flat-square)<br>
+![Python](https://img.shields.io/badge/Python-10281E?style=flat-square&logo=python&logoColor=8FD4A8) ![SQL](https://img.shields.io/badge/SQL-10281E?style=flat-square&logo=postgresql&logoColor=8FD4A8) ![JavaScript](https://img.shields.io/badge/JavaScript-10281E?style=flat-square&logo=javascript&logoColor=8FD4A8) ![HTML](https://img.shields.io/badge/HTML-10281E?style=flat-square&logo=html5&logoColor=8FD4A8) ![CSS](https://img.shields.io/badge/CSS-10281E?style=flat-square&logo=css&logoColor=8FD4A8)<br><br>
+![Backend & Databases](https://img.shields.io/badge/Backend_%26_Databases-3E7A5C?style=flat-square)<br>
+![Django](https://img.shields.io/badge/Django-10281E?style=flat-square&logo=django&logoColor=8FD4A8) ![FastAPI](https://img.shields.io/badge/FastAPI-10281E?style=flat-square&logo=fastapi&logoColor=8FD4A8) ![REST API](https://img.shields.io/badge/REST_API-10281E?style=flat-square) ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-10281E?style=flat-square&logo=sqlalchemy&logoColor=8FD4A8) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-10281E?style=flat-square&logo=postgresql&logoColor=8FD4A8) ![SQLite](https://img.shields.io/badge/SQLite-10281E?style=flat-square&logo=sqlite&logoColor=8FD4A8)<br><br>
+![Infrastructure & Development](https://img.shields.io/badge/Infrastructure_%26_Development-3E7A5C?style=flat-square)<br>
+![Linux](https://img.shields.io/badge/Linux-10281E?style=flat-square&logo=linux&logoColor=8FD4A8) ![Docker](https://img.shields.io/badge/Docker-10281E?style=flat-square&logo=docker&logoColor=8FD4A8) ![Git](https://img.shields.io/badge/Git-10281E?style=flat-square&logo=git&logoColor=8FD4A8) ![GitHub](https://img.shields.io/badge/GitHub-10281E?style=flat-square&logo=github&logoColor=8FD4A8) ![Pytest](https://img.shields.io/badge/Pytest-10281E?style=flat-square&logo=pytest&logoColor=8FD4A8) ![Postman](https://img.shields.io/badge/Postman-10281E?style=flat-square&logo=postman&logoColor=8FD4A8)<br><br>
+![Cybersecurity](https://img.shields.io/badge/Cybersecurity-3E7A5C?style=flat-square)<br>
+![Burp Suite](https://img.shields.io/badge/Burp_Suite-10281E?style=flat-square&logo=burpsuite&logoColor=8FD4A8) ![Wireshark](https://img.shields.io/badge/Wireshark-10281E?style=flat-square&logo=wireshark&logoColor=8FD4A8) ![OWASP Top 10](https://img.shields.io/badge/OWASP_Top_10-10281E?style=flat-square&logo=owasp&logoColor=8FD4A8) ![Cisco Packet Tracer](https://img.shields.io/badge/Cisco_Packet_Tracer-10281E?style=flat-square&logo=cisco&logoColor=8FD4A8) ![Hack The Box](https://img.shields.io/badge/Hack_The_Box-10281E?style=flat-square&logo=hackthebox&logoColor=8FD4A8)<br><br>
+![AI & Automation](https://img.shields.io/badge/AI_%26_Automation-3E7A5C?style=flat-square)<br>
+![LLM API](https://img.shields.io/badge/LLM_API_Integration-10281E?style=flat-square) ![Whisper](https://img.shields.io/badge/Whisper-10281E?style=flat-square) ![FFmpeg](https://img.shields.io/badge/FFmpeg-10281E?style=flat-square&logo=ffmpeg&logoColor=8FD4A8)
+
+</td>
+</tr>
+</table>
+
+I'm a backend developer with a strong interest in cybersecurity, software architecture, and building practical solutions. I enjoy understanding how systems work, finding their weaknesses, and making them more reliable and secure.
 
 ---
 
@@ -81,5 +101,14 @@ the more you are able to hear.
 ```
 
 `EOF // SESSION ACTIVE`
+
+</div>
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/pointer-dark.svg">
+  <img src="./assets/pointer-light.svg" width="340" alt="My projects are pinned below"/>
+</picture>
 
 </div>

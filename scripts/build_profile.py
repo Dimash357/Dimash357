@@ -140,6 +140,29 @@ text tspan{{fill-opacity:0}}
 """
 
 
+# ------------------------------------------------------------------ pointer
+
+
+def pointer(color):
+    """'My projects are pinned below' with a cascading down arrow. Transparent background."""
+    W, H = 420, 120
+    chev = "".join(
+        f'<path class="v v{i}" d="M{W / 2 - 16} {62 + i * 14} L{W / 2} {76 + i * 14} L{W / 2 + 16} {62 + i * 14}" '
+        f'fill="none" stroke="{color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        for i in range(3))
+    css = font_css("mono") + """
+.v{opacity:.15;animation:cascade 1.8s ease-in-out infinite}
+.v1{animation-delay:.2s}.v2{animation-delay:.4s}
+@keyframes cascade{0%,100%{opacity:.15;transform:translateY(0)}40%{opacity:1;transform:translateY(4px)}}"""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">
+<title id="t">My projects are pinned below</title>
+<style>{css}</style>
+<text x="{W / 2}" y="34" text-anchor="middle" fill="{color}" style="{MONO};font-size:17px">my projects are pinned below</text>
+{chev}
+</svg>
+"""
+
+
 # --------------------------------------------------------------- events
 
 EVENTS = [
@@ -351,8 +374,10 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "static"
     if mode == "static":
         write("events.svg", events())
-        write("typing-dark.svg", typing(C["jade"]))
-        write("typing-light.svg", typing("#2B5C44"))
+        write("typing2-dark.svg", typing(C["jade"]))
+        write("typing2-light.svg", typing("#2B5C44"))
+        write("pointer-dark.svg", pointer(C["jade"]))
+        write("pointer-light.svg", pointer("#2B5C44"))
     elif mode == "activity":
         write("activity.svg", activity(summarize(fetch())))
     elif mode == "placeholder":
