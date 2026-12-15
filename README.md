@@ -19,44 +19,7 @@
 
 ### 01 / WHOAMI
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**WHOAMI**
-
-```bash
-dimash@localhost:~$ whoami
-
-> Name       : Dimash Sarsen
-> Location   : Almaty, Kazakhstan
-> Role       : Backend Developer
-> Education  : IT Student
-> Focus      : Python & Cybersecurity
-> Team       : sing88larity / CTF member
-> English    : C1
-> Status     : Building & Learning
-```
-
-</td>
-<td width="50%" valign="top">
-
-**TECH_STACK**
-
-![Languages](https://img.shields.io/badge/Languages-3E7A5C?style=flat-square)<br>
-![Python](https://img.shields.io/badge/Python-10281E?style=flat-square&logo=python&logoColor=8FD4A8) ![SQL](https://img.shields.io/badge/SQL-10281E?style=flat-square&logo=postgresql&logoColor=8FD4A8) ![JavaScript](https://img.shields.io/badge/JavaScript-10281E?style=flat-square&logo=javascript&logoColor=8FD4A8) ![HTML](https://img.shields.io/badge/HTML-10281E?style=flat-square&logo=html5&logoColor=8FD4A8) ![CSS](https://img.shields.io/badge/CSS-10281E?style=flat-square&logo=css&logoColor=8FD4A8)<br><br>
-![Backend & Databases](https://img.shields.io/badge/Backend_%26_Databases-3E7A5C?style=flat-square)<br>
-![Django](https://img.shields.io/badge/Django-10281E?style=flat-square&logo=django&logoColor=8FD4A8) ![FastAPI](https://img.shields.io/badge/FastAPI-10281E?style=flat-square&logo=fastapi&logoColor=8FD4A8) ![REST API](https://img.shields.io/badge/REST_API-10281E?style=flat-square) ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-10281E?style=flat-square&logo=sqlalchemy&logoColor=8FD4A8) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-10281E?style=flat-square&logo=postgresql&logoColor=8FD4A8) ![SQLite](https://img.shields.io/badge/SQLite-10281E?style=flat-square&logo=sqlite&logoColor=8FD4A8)<br><br>
-![Infrastructure & Development](https://img.shields.io/badge/Infrastructure_%26_Development-3E7A5C?style=flat-square)<br>
-![Linux](https://img.shields.io/badge/Linux-10281E?style=flat-square&logo=linux&logoColor=8FD4A8) ![Docker](https://img.shields.io/badge/Docker-10281E?style=flat-square&logo=docker&logoColor=8FD4A8) ![Git](https://img.shields.io/badge/Git-10281E?style=flat-square&logo=git&logoColor=8FD4A8) ![GitHub](https://img.shields.io/badge/GitHub-10281E?style=flat-square&logo=github&logoColor=8FD4A8) ![Pytest](https://img.shields.io/badge/Pytest-10281E?style=flat-square&logo=pytest&logoColor=8FD4A8) ![Postman](https://img.shields.io/badge/Postman-10281E?style=flat-square&logo=postman&logoColor=8FD4A8)<br><br>
-![Cybersecurity](https://img.shields.io/badge/Cybersecurity-3E7A5C?style=flat-square)<br>
-![Burp Suite](https://img.shields.io/badge/Burp_Suite-10281E?style=flat-square&logo=burpsuite&logoColor=8FD4A8) ![Wireshark](https://img.shields.io/badge/Wireshark-10281E?style=flat-square&logo=wireshark&logoColor=8FD4A8) ![OWASP Top 10](https://img.shields.io/badge/OWASP_Top_10-10281E?style=flat-square&logo=owasp&logoColor=8FD4A8) ![Cisco Packet Tracer](https://img.shields.io/badge/Cisco_Packet_Tracer-10281E?style=flat-square&logo=cisco&logoColor=8FD4A8) ![Hack The Box](https://img.shields.io/badge/Hack_The_Box-10281E?style=flat-square&logo=hackthebox&logoColor=8FD4A8)<br><br>
-![AI & Automation](https://img.shields.io/badge/AI_%26_Automation-3E7A5C?style=flat-square)<br>
-![LLM API](https://img.shields.io/badge/LLM_API_Integration-10281E?style=flat-square) ![Whisper](https://img.shields.io/badge/Whisper-10281E?style=flat-square) ![FFmpeg](https://img.shields.io/badge/FFmpeg-10281E?style=flat-square&logo=ffmpeg&logoColor=8FD4A8)
-
-</td>
-</tr>
-</table>
+<img src="./assets/whoami.svg" width="100%" alt="whoami: Dimash Sarsen, Almaty, Kazakhstan. Backend developer, IT student, focused on Python and cybersecurity, CTF member of sing88larity, English C1. Tech stack: Python, SQL, JavaScript, HTML, CSS, Django, FastAPI, REST API, SQLAlchemy, PostgreSQL, SQLite, Linux, Docker, Git, GitHub, Pytest, Postman, Burp Suite, Wireshark, OWASP Top 10, Cisco Packet Tracer, Hack The Box, LLM API integration, Whisper, FFmpeg."/>
 
 I'm a backend developer with a strong interest in cybersecurity, software architecture, and building practical solutions. I enjoy understanding how systems work, finding their weaknesses, and making them more reliable and secure.
 

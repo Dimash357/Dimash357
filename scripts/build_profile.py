@@ -140,6 +140,75 @@ text tspan{{fill-opacity:0}}
 """
 
 
+# ------------------------------------------------------------------ whoami
+
+WHOAMI = [("Name", "Dimash Sarsen"), ("Location", "Almaty, Kazakhstan"), ("Role", "Backend Developer"),
+          ("Education", "IT Student"), ("Focus", "Python & Cybersecurity"),
+          ("Team", "sing88larity / CTF member"), ("English", "C1"), ("Status", "Building & Learning")]
+
+STACK = [
+    ("Languages", ["Python", "SQL", "JavaScript", "HTML", "CSS"]),
+    ("Backend and databases", ["Django", "FastAPI", "REST API", "SQLAlchemy", "PostgreSQL", "SQLite"]),
+    ("Infrastructure", ["Linux", "Docker", "Git", "GitHub", "Pytest", "Postman"]),
+    ("Cybersecurity", ["Burp Suite", "Wireshark", "OWASP Top 10", "Cisco Packet Tracer", "Hack The Box"]),
+    ("AI and automation", ["LLM API integration", "Whisper", "FFmpeg"]),
+]
+
+
+def whoami():
+    W = 1200
+    pad, mid = 36, 590
+    # right column first, to know the height
+    rx, rw = mid + 34, W - mid - 34 - pad
+    fs, cw = 15, 15 * 0.6
+    y = 96
+    right = ""
+    for label, items in STACK:
+        right += f'<text x="{rx}" y="{y}" fill="{C["muted"]}" style="{BODY};font-size:16px">{esc(label)}</text>'
+        y += 14
+        x = rx
+        for it in items:
+            w = len(it) * cw + 26
+            if x + w > rx + rw:
+                x, y = rx, y + 40
+            right += (f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="30" rx="8" fill="{C["panel"]}" stroke="{C["line"]}" stroke-width="1.2"/>'
+                      f'<text x="{x + w / 2:.0f}" y="{y + 20}" text-anchor="middle" fill="{C["jade"]}" style="{MONO};font-size:{fs}px">{esc(it)}</text>')
+            x += w + 8
+        y += 30 + 34
+    H = max(y - 10, 440)
+    # left column: terminal
+    lx, ly = pad + 26, 100
+    step = (H - pad - 30 - ly - 44) / len(WHOAMI)
+    left = (f'<text class="ln" style="animation-delay:.1s;{MONO};font-size:17px" x="{lx}" y="{ly}" fill="{C["ink"]}">'
+            f'<tspan fill="{C["jade"]}">dimash@localhost</tspan><tspan fill="{C["muted"]}">:~$</tspan> whoami</text>')
+    for k, (key, val) in enumerate(WHOAMI):
+        yy = ly + 44 + k * step
+        val_svg = esc(val).replace("&amp;", f'</tspan><tspan fill="{C["jade"]}">&amp;</tspan><tspan>')
+        left += (f'<text class="ln" style="animation-delay:{.45 + k * .12:.2f}s;{MONO};font-size:17px" x="{lx}" y="{yy:.0f}" xml:space="preserve">'
+                 f'<tspan fill="{C["jade"]}">&gt; </tspan><tspan fill="{C["muted"]}">{key:<10}</tspan><tspan fill="{C["muted"]}">: </tspan>'
+                 f'<tspan fill="{C["ink"]}"><tspan>{val_svg}</tspan></tspan></text>')
+    cy = ly + 44 + len(WHOAMI) * step
+    left += (f'<text class="ln" style="animation-delay:{.45 + len(WHOAMI) * .12:.2f}s;{MONO};font-size:17px" x="{lx}" y="{cy:.0f}">'
+             f'<tspan fill="{C["jade"]}">dimash@localhost</tspan><tspan fill="{C["muted"]}">:~$</tspan></text>'
+             f'<rect class="cur" x="{lx + 20 * 10.2:.0f}" y="{cy - 15:.0f}" width="10" height="19" fill="{C["jade"]}"/>')
+    css = font_css("body", "mono", "display") + """
+.ln{opacity:0;animation:in .35s ease-out forwards}@keyframes in{to{opacity:1}}
+.cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}"""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
+<title id="t">whoami and tech stack</title>
+<desc id="d">{esc('; '.join(f'{k}: {v}' for k, v in WHOAMI))}. Stack: {esc('; '.join(f'{l}: ' + ', '.join(i) for l, i in STACK))}.</desc>
+<style>{css}</style>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="{C['bg']}" stroke="{C['line']}" stroke-width="1.5"/>
+<rect x="{pad}" y="{pad - 2}" width="{mid - pad}" height="{H - 2 * pad + 4}" rx="14" fill="{C['panel']}" stroke="{C['line']}" stroke-width="1.2"/>
+<text x="{lx}" y="62" fill="{C['ink']}" style="{DISPLAY};font-weight:300;font-size:20px">whoami</text>
+<text x="{rx}" y="62" fill="{C['ink']}" style="{DISPLAY};font-weight:300;font-size:20px">tech_stack</text>
+<line x1="{lx}" y1="74" x2="{mid - 26}" y2="74" stroke="{C['line']}"/>
+<line x1="{rx}" y1="74" x2="{W - pad}" y2="74" stroke="{C['line']}"/>
+{left}{right}
+</svg>
+"""
+
+
 # ------------------------------------------------------------------ pointer
 
 
@@ -374,6 +443,7 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "static"
     if mode == "static":
         write("events.svg", events())
+        write("whoami.svg", whoami())
         write("typing2-dark.svg", typing(C["jade"]))
         write("typing2-light.svg", typing("#2B5C44"))
         write("pointer-dark.svg", pointer(C["jade"]))
